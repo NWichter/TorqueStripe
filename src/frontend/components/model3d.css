@@ -1,0 +1,31 @@
+.m3 { z-index: 40; }
+.m3-body { display: flex; flex-direction: column; gap: 10px; background: var(--card); }
+.m3-stage { position: relative; height: min(52vh, 460px); min-height: 240px; border: 1px solid var(--line); border-radius: 8px; background: radial-gradient(circle at 50% 35%, var(--card-alt), var(--line)); overflow: hidden; }
+.m3-canvas { position: absolute; inset: 0; }
+.m3-load { padding: 24px; margin: 0; }
+.m3-tools { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.m3-facts p { margin: 4px 0; }
+.m3-label { font-weight: 600; font-size: 0.85rem; background: var(--accent-soft); border-radius: 6px; padding: 6px 10px; }
+.m3-dims { list-style: none; margin: 6px 0; padding: 0; display: grid; gap: 2px; font-size: 0.9rem; }
+.m3-dims li { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.m3-build { display: flex; gap: 16px; flex-wrap: wrap; align-items: flex-start; }
+.m3-build svg { width: min(100%, 360px); height: auto; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+.m3-build .l-mem { fill: #556b78; }
+.m3-build .l-ins { fill: var(--hl-soft); stroke: #cdb85e; }
+.m3-build .l-deck { fill: #b9c0c6; stroke: #8b949b; }
+.m3-build .fast { stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.m3-build .fast.bad { stroke: var(--err); }
+.m3-build .lbl { font-size: 11px; fill: var(--ink); }
+.m3-build .lbl.in { font-weight: 600; }
+.m3-note { flex: 1 1 240px; min-width: 0; font-size: 0.9rem; }
+.m3-ok { color: var(--ok); }
+.m3-bad { color: var(--err); }
+.m3-inline { margin: 10px 0 0; max-width: 100%; min-width: 0; }
+.m3-ibar { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; font-size: 0.9rem; }
+.m3-ibar .ghost { margin-left: auto; }
+.m3-istage { height: 240px; min-height: 0; }
+.m3-istage canvas { touch-action: pan-y !important; }
+.m3-icap { display: flex; flex-wrap: wrap; gap: 2px 14px; margin-top: 6px; font-size: 0.8rem; color: var(--muted, inherit); }
+.m3-icap > span:first-child { flex-basis: 100%; }
+.m3-idim { white-space: nowrap; }
+@media (max-width: 640px) { .m3-istage { height: 180px; } .m3-idim { white-space: normal; } }

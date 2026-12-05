@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 478" width="860" height="478" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#1c1e22">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5d636b"/></marker>
+  </defs>
+  <style>
+    .band{fill:#f6f7f8;stroke:#d5d8dc}
+    .box{fill:#fff;stroke:#5d636b;stroke-width:1.2}
+    .llm{fill:#2f6b4f;stroke:#2f6b4f;stroke-width:2}
+    .lt{font-weight:700;font-size:14px;fill:#fff}
+    .ls{font-size:10.8px;fill:#e3efe8}
+    .ap{fill:#eef5f0;stroke:#2f6b4f;stroke-width:1.6}
+    .t{font-weight:600;font-size:12.5px}
+    .s{font-size:10.8px;fill:#4a4f56}
+    .lab{font-family:Consolas,monospace;font-size:10.5px;letter-spacing:1px;fill:#5d636b}
+    .ln{stroke:#5d636b;stroke-width:1.3;fill:none;marker-end:url(#a)}
+  </style>
+  <rect class="band" x="8" y="8" width="664" height="196" rx="4"/>
+  <text class="lab" x="20" y="28">BUILD TIME: INGEST, ONCE PER DOCUMENT SET</text>
+  <rect class="band" x="8" y="216" width="664" height="254" rx="4"/>
+  <text class="lab" x="20" y="236">RUNTIME: PER QUESTION</text>
+
+  <rect class="box" x="22" y="74" width="150" height="62" rx="3"/>
+  <text class="t" x="34" y="98">Source documents</text>
+  <text class="s" x="34" y="116">read-only volume</text>
+  <text class="s" x="34" y="130">or upload with admin token</text>
+
+  <rect class="box" x="214" y="42" width="226" height="58" rx="3"/>
+  <text class="t" x="226" y="63">Text parsers</text>
+  <text class="s" x="226" y="80">PDF, DOCX, XLSX rows with headers,</text>
+  <text class="s" x="226" y="93">PPTX, SRT with timestamps, TXT</text>
+
+  <rect class="ap" x="214" y="114" width="226" height="78" rx="3"/>
+  <text class="t" x="226" y="134">Images and scans</text>
+  <text class="s" x="226" y="151">Docling + RapidOCR worker (optional)</text>
+  <text class="s" x="226" y="165">Apertus vision: text gate, description,</text>
+  <text class="s" x="226" y="179">cross-read; unsure numbers marked [?]</text>
+
+  <rect class="box" x="480" y="64" width="176" height="96" rx="3"/>
+  <text class="t" x="492" y="85">Index volume</text>
+  <text class="s" x="492" y="103">sections with document,</text>
+  <text class="s" x="492" y="117">version, page or locator</text>
+  <text class="s" x="492" y="131">BM25, product catalogue</text>
+  <text class="s" x="492" y="145">parse and vision caches</text>
+
+  <path class="ln" d="M172,96 L212,74"/>
+  <path class="ln" d="M172,116 L212,146"/>
+  <path class="ln" d="M440,74 L478,96"/>
+  <path class="ln" d="M440,150 L478,130"/>
+
+  <rect class="llm" x="690" y="150" width="160" height="128" rx="4"/>
+  <text class="lt" x="702" y="176">Apertus v1.5 70B</text>
+  <text class="ls" x="702" y="194">only language model</text>
+  <text class="ls" x="702" y="210">OpenAI-compatible API</text>
+  <text class="ls" x="702" y="226">gateway, or self-hosted</text>
+  <text class="ls" x="702" y="242">from open weights</text>
+  <text class="ls" x="702" y="264">set by LLM_* variables</text>
+  <path class="ln" d="M440,170 L688,186"/>
+
+  <rect class="box" x="22" y="256" width="120" height="40" rx="3"/>
+  <text class="t" x="34" y="281">Browser</text>
+  <rect class="box" x="22" y="330" width="120" height="74" rx="3"/>
+  <text class="t" x="34" y="351">Next.js web</text>
+  <text class="s" x="34" y="368">chat, source viewer,</text>
+  <text class="s" x="34" y="382">batch, projects</text>
+  <path class="ln" d="M82,296 L82,328"/>
+
+  <rect class="box" x="166" y="248" width="498" height="214" rx="4" style="stroke-dasharray:4 3"/>
+  <text class="lab" x="178" y="264">FASTAPI BACKEND</text>
+
+  <rect class="box" x="178" y="274" width="148" height="50" rx="3"/>
+  <text class="t" x="188" y="294">1 Language check</text>
+  <text class="s" x="188" y="311">unsupported: fixed reply</text>
+  <rect class="ap" x="342" y="274" width="148" height="50" rx="3"/>
+  <text class="t" x="352" y="294">2 Translate to EN</text>
+  <text class="s" x="352" y="311">question + translation</text>
+  <rect class="box" x="506" y="274" width="148" height="50" rx="3"/>
+  <text class="t" x="516" y="294">3 BM25 retrieval</text>
+  <text class="s" x="516" y="311">codes and titles boosted</text>
+
+  <rect class="ap" x="506" y="344" width="148" height="56" rx="3"/>
+  <text class="t" x="516" y="364">4 Answer as JSON</text>
+  <text class="s" x="516" y="380">status, text, cited</text>
+  <text class="s" x="516" y="393">passage IDs, quotes</text>
+  <rect class="box" x="342" y="344" width="148" height="56" rx="3"/>
+  <text class="t" x="352" y="364">5 Code checks</text>
+  <text class="s" x="352" y="380">IDs, quote, numbers,</text>
+  <text class="s" x="352" y="393">catalogue, newest version</text>
+  <rect class="box" x="178" y="344" width="148" height="56" rx="3"/>
+  <text class="t" x="188" y="364">6 Evidence level</text>
+  <text class="s" x="188" y="380">sources inserted by code,</text>
+  <text class="s" x="188" y="393">cited page highlighted</text>
+
+  <rect class="box" x="178" y="414" width="476" height="38" rx="3" style="fill:#fafafb"/>
+  <text class="t" x="188" y="431">Project notes and confirmed cases</text>
+  <text class="s" x="188" y="446">shown as "From your team", evidence at most "limited", never as document evidence</text>
+
+  <path class="ln" d="M326,299 L340,299"/>
+  <path class="ln" d="M490,299 L504,299"/>
+  <path class="ln" d="M580,324 L580,342"/>
+  <path class="ln" d="M506,372 L492,372"/>
+  <path class="ln" d="M342,372 L328,372"/>
+  <path class="ln" d="M178,372 L144,372"/>
+  <path class="ln" d="M144,350 L176,300"/>
+  <path class="ln" d="M600,160 L600,272"/>
+  <path class="ln" d="M654,330 L688,262"/>
+
+  <rect class="ap" x="690" y="300" width="18" height="12" rx="2"/>
+  <text class="s" x="714" y="310">step calls Apertus</text>
+  <rect class="box" x="690" y="322" width="18" height="12" rx="2"/>
+  <text class="s" x="714" y="332">deterministic code</text>
+</svg>

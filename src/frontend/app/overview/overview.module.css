@@ -1,0 +1,76 @@
+.overview {
+  max-width: 1040px;
+  margin: 0 auto;
+  padding: clamp(16px, 3vw, 44px) 16px clamp(20px, 4vw, 58px);
+  font-family: var(--font-sans);
+  background:
+    radial-gradient(ellipse 58% 270px at 50% 56px, color-mix(in srgb, var(--accent) 9%, transparent), transparent 85%),
+    var(--bg);
+}
+
+.slogan {
+  margin: 0;
+  color: var(--ink);
+  text-align: center;
+  font-size: clamp(24px, 4vw, 46px);
+  font-weight: 740;
+  line-height: 1.1;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+
+.subtitle {
+  margin: 8px auto clamp(8px, 1.5vw, 20px);
+  max-width: 65ch;
+  color: var(--muted);
+  text-align: center;
+  font-size: clamp(13px, 2.4vw, 16px);
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.subtitle strong { color: var(--accent); font-weight: 700; }
+.subtitle a { color: inherit; text-underline-offset: 3px; }
+
+.film {
+  position: relative;
+  width: 100%;
+  height: clamp(320px, 65vh, 615px);
+  overflow: hidden;
+}
+
+.film canvas {
+  display: block;
+  mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 94%, transparent);
+  mask-composite: intersect;
+}
+
+.film img {
+  width: min(82%, 600px);
+  height: auto;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+}
+
+@media (max-width: 600px) {
+  .overview { padding-inline: 12px; }
+  .film { height: clamp(245px, 78vw, 390px); }
+}
+
+.cta { margin: 0 0 clamp(10px, 2vw, 22px); text-align: center; }
+.start {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 46px; padding: 0 22px; border-radius: 999px;
+  background: var(--ink); color: var(--bg);
+  font-weight: 650; font-size: 16px; text-decoration: none;
+  box-shadow: 0 6px 18px color-mix(in srgb, var(--ink) 18%, transparent);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.start::after { content: "→"; transition: transform .15s ease; }
+.start:hover { transform: translateY(-1px); box-shadow: 0 10px 24px color-mix(in srgb, var(--ink) 22%, transparent); }
+.start:hover::after { transform: translateX(3px); }
+.start:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

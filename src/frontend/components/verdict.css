@@ -1,0 +1,5 @@
+.verdict { display: inline-block; margin: 10px 0 0; padding: 2px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--sunk); color: var(--ink); font-size: 1rem; line-height: 1.5; }
+.verdict.yes { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+.verdict.no, .verdict.not_intended { background: var(--stop-soft); border-color: var(--stop-line); color: var(--stop); }
+.verdict.not_documented { color: var(--muted); }
+.verdict .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

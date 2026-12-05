@@ -1,0 +1,50 @@
+.ffbtn .ff-short { display: none; }
+.ffpanel {
+  position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 120px;
+  max-height: min(70vh, 640px); overflow: auto; white-space: normal; text-align: left;
+  padding: var(--space-3, 12px) 16px 16px; background: var(--card); color: var(--ink);
+  border: 1px solid var(--line); border-radius: 12px; box-shadow: var(--shadow-2);
+}
+.ff-backdrop { position: fixed; inset: 0; z-index: 59; background: transparent; }
+.ff-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.ff-head h2 { margin: 0; font-size: 1rem; text-transform: none; letter-spacing: 0; color: var(--ink); }
+.ff-intro { margin: 4px 0 10px; color: var(--muted); font-size: 0.85rem; line-height: 1.4; }
+.ff-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 12px; font-size: 0.85rem; }
+.ff-chip { border: 1px solid var(--line); border-radius: 999px; }
+.ff-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 12px; }
+.ff-f { display: grid; gap: 4px; align-content: start; font-size: 0.8rem; color: var(--muted); font-weight: 600; min-width: 0; margin: 0; padding: 0; border: 0; }
+.ff-f legend { padding: 0; margin-bottom: 4px; }
+.ff-f input, .ff-f select {
+  min-height: var(--ctl-h, 40px); width: 100%; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--btn-radius, 8px);
+  background: var(--bg); color: var(--ink); font: inherit; font-size: 0.9rem; font-weight: 400;
+}
+.ff-f input:focus, .ff-f select:focus { border-color: var(--accent); outline: 2px solid var(--accent); outline-offset: 0; }
+.ff-f [aria-invalid="true"] { border-color: var(--err); }
+.ff-req { color: var(--err); }
+.ff-sleeve .seg { flex-wrap: nowrap; }
+.ff-sleeve .seg { display: flex; }
+.ff-sleeve .seg button { flex: 1; padding: 0 8px; white-space: nowrap; font-size: 0.85rem; }
+.ff-preview { margin: 12px 0 0; padding: 8px 10px; background: var(--sunk); border-radius: 8px; font-size: 0.85rem; line-height: 1.4; }
+.ff-preview .muted { display: block; font-size: 0.75rem; }
+.ff-need { margin: 12px 0 0; padding: 8px 10px; background: var(--err-soft); color: var(--err); border: 1px solid var(--err-line); border-radius: 8px; font-size: 0.85rem; }
+.ff-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+@media (max-width: 600px) {
+  .ffbtn .ff-full { display: none; }
+  .ffbtn .ff-short { display: inline; }
+  .ff-backdrop { background: var(--overlay); }
+  .ffpanel {
+    left: 0 !important; right: 0; bottom: 0 !important; width: auto !important; max-height: 85vh;
+    border-radius: 16px 16px 0 0; border-bottom: 0; padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+  .ff-grid { grid-template-columns: 1fr 1fr; }
+  .ff-grid .ff-f:first-child, .ff-sleeve { grid-column: 1 / -1; }
+  .ff-actions .primary { width: 100%; }
+}
+.ffpanel { overflow-x: hidden; overflow-y: auto; box-sizing: border-box; scrollbar-width: thin; }
+.ffpanel * { box-sizing: border-box; }
+.ff-f input, .ff-f select { width: 100%; min-width: 0; max-width: 100%; }
+.ff-sleeve .seg { min-width: 0; }
+.ff-sleeve .seg button { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.ff-preview, .ff-need { overflow-wrap: anywhere; }
+.ffpanel .ff-sleeve { grid-column: 1 / -1; }
+.ffpanel .ff-sleeve .seg { max-width: 420px; }

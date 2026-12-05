@@ -1,0 +1,65 @@
+services:
+  web:
+    build: ./src/frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    environment:
+      MASCOT: ${MASCOT:-right}
+      MASCOT_SIZE: ${MASCOT_SIZE:-l}
+      SHOW_3D: ${SHOW_3D:-on}
+      DEMO_VIDEO_URL: ${DEMO_VIDEO_URL:-}
+    expose:
+      - "3000"
+  backend:
+    build: ./src/backend
+    restart: unless-stopped
+    environment:
+      LLM_NAME: ${LLM_NAME:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      SFS_INDEX_DIR: /data/index
+      SFS_DOCS_DIR: /data/docs/SFS_HackApertus_Basel_2026
+      SFS_UPLOAD_DIR: /data/uploads
+      SFS_SEED_CACHE_DIR: /data/cache
+      SFS_MEDIA_DIR: /data/media
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+      SMTP_HOST: ${SMTP_HOST:-}
+      SMTP_PORT: ${SMTP_PORT:-}
+      SMTP_USER: ${SMTP_USER:-}
+      SMTP_PASSWORD: ${SMTP_PASSWORD:-}
+      ENGINEER_MAIL_TO: ${ENGINEER_MAIL_TO:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-}
+      ENGINEER_MAIL_MODE: ${ENGINEER_MAIL_MODE:-preview}
+      PUBLIC_BASE_URL: ${PUBLIC_BASE_URL:-https://torquestripe.apertool.ch}
+      TRUSTED_PROXY_HOPS: ${TRUSTED_PROXY_HOPS:-2}
+      RATE_LIMIT: ${RATE_LIMIT:-1}
+      RATE_ASK_PER_MIN: ${RATE_ASK_PER_MIN:-30}
+      RATE_ASK_BURST: ${RATE_ASK_BURST:-40}
+      SFS_VISION_MODE: ${SFS_VISION_MODE:-v3}
+      SFS_VISION_FILE_TIMEOUT: ${SFS_VISION_FILE_TIMEOUT:-300}
+      SFS_VISION_BUDGET: ${SFS_VISION_BUDGET:-900}
+    volumes:
+      - sfs-index:/data/index
+      - sfs-uploads:/data/uploads
+      - ${SFS_DOCS_HOST_DIR:-./data/sfs-docs}:/data/docs:ro
+      - ${SFS_CACHE_HOST_DIR:-./data/sfs-cache}:/data/cache:ro
+      - ${SFS_MEDIA_HOST_DIR:-./data/media}:/data/media:ro
+    expose:
+      - "8000"
+  ingest-worker:
+    build: ./src/ingest-worker
+    profiles:
+      - ingest
+    restart: "no"
+    oom_score_adj: 1000
+    environment:
+      OMP_NUM_THREADS: "2"
+    volumes:
+      - sfs-index:/data/index
+      - sfs-uploads:/data/uploads
+      - ${SFS_DOCS_HOST_DIR:-./data/sfs-docs}:/data/docs:ro
+      - ${SFS_CACHE_HOST_DIR:-./data/sfs-cache}:/data/cache:ro
+volumes:
+  sfs-index:
+  sfs-uploads:

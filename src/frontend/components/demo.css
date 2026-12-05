@@ -1,0 +1,12 @@
+.lat { margin-right: 6px; font-size: 0.78rem; white-space: nowrap; font-variant-numeric: tabular-nums; flex: none; }
+.demoq { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.demoq label { font-size: 0.82rem; font-weight: 600; color: var(--ink); }
+.demoq select { width: 100%; max-width: 100%; min-width: 0; text-overflow: ellipsis; field-sizing: fixed; }
+.demoq-hint { font-size: 0.75rem; color: var(--muted); }
+.demoq-rail { display: none; }
+.demoq-inline { margin: 0 0 8px; }
+.demoq-inline .demoq-hint { display: none; }
+@media (min-width: 1240px) {
+  .demoq-rail { display: flex; position: fixed; left: 16px; top: 140px; width: 240px; z-index: 5; }
+  .demoq-inline { display: none; }
+}

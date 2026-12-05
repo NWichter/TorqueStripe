@@ -1,0 +1,50 @@
+.thinking { display: grid; gap: 10px; }
+.thinking-main { display: flex; align-items: center; gap: 14px; }
+.thinking-label { font-weight: 600; font-size: 0.95rem; }
+.thinking-secs { font-family: var(--mono); font-size: 0.82rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.screw { flex: none; display: block; }
+.screw .ring-track { fill: none; stroke: var(--line); stroke-width: 3; }
+.screw .ring-spin { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; opacity: 0.45; transform-box: view-box; transform-origin: 48px 48px; }
+.screw .screw-drive { transform-box: fill-box; }
+.screw .ring-bar { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1), stroke 0.4s; }
+.screw.is-done .ring-bar { stroke: var(--ok); }
+.screw .screw-pos { transition: transform 0.9s cubic-bezier(0.3, 1.35, 0.5, 1); }
+.screw .s-head { fill: var(--accent); }
+.screw .s-shank { fill: #8fa3af; }
+.screw .s-thread { stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; opacity: 0.75; }
+.screw .b1 { fill: var(--line); }
+.screw .b2 { fill: #c3ccd3; }
+.screw .b3 { fill: #a7b3bc; }
+.screw .mark { fill: none; stroke: var(--hl); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.screw.is-done .mark { stroke-dashoffset: 0; transition: stroke-dashoffset 0.35s ease 0.05s; }
+.screw .okbadge circle { fill: var(--ok); }
+.screw .okbadge path { fill: none; stroke: var(--card); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.screw .okbadge { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.screw.is-done .okbadge { transform: scale(1); transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s; }
+.screw.is-done .okbadge path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.22s ease 0.3s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .screw .threads { animation: thread 1.2s linear infinite; }
+  .screw.drive .screw-drive { animation: wobble 0.8s ease-out; }
+  .screw:not(.is-done) .screw-idle { animation: idle 1.8s ease-in-out infinite; }
+  .screw .ring-spin { animation: spin 1.6s linear infinite; }
+  .steps li.now .tick { animation: pulse 1.4s ease-in-out infinite; }
+}
+@keyframes thread { to { transform: translateY(4px); } }
+@keyframes wobble { 0%, 100% { transform: translateX(0); } 15% { transform: translateX(-0.9px); } 35% { transform: translateX(0.9px); } 55% { transform: translateX(-0.5px); } 75% { transform: translateX(0.3px); } }
+@keyframes idle { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-3px) rotate(3deg); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes pulse { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .screw .screw-pos, .screw .ring-bar, .screw .mark, .screw .okbadge, .screw .okbadge path { transition: none !important; }
+}
+
+.steps { display: flex; flex-wrap: wrap; gap: 4px 14px; list-style: none; margin: 0; padding: 0; font-size: 0.8rem; color: var(--muted); }
+.steps li { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; }
+.steps .tick { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line); display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; line-height: 1; }
+.steps li.ok { color: var(--ink); }
+.steps li.ok .tick { background: var(--ok); border-color: var(--ok); color: var(--on-accent); }
+.steps li.now { color: var(--ink); font-weight: 600; }
+.steps li.now .tick { border-color: var(--accent); background: var(--accent-soft); }
+.steps .ms { font-family: var(--mono); font-size: 0.74rem; color: var(--muted); font-weight: 400; }

@@ -1,0 +1,18 @@
+:root { --logo-thread: #1f2a33; --logo-line: #1f2a33; --logo-steel: #9aa7b1; --logo-steel-l: #c9d2d9; --logo-stripe: #ffd84d; --logo-ink: #1f2a33; }
+:root[data-theme="dark"] { --logo-line: #e6ebef; --logo-thread: #6f7d88; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --logo-line: #e6ebef; --logo-thread: #6f7d88; }
+}
+.logo { display: inline-flex; align-items: center; gap: 8px; color: var(--ink); }
+.logo-mark { width: 30px; height: 30px; display: block; }
+.logo-shank { fill: var(--logo-steel-l); stroke: var(--logo-line); stroke-width: 3.6; stroke-linejoin: round; }
+.logo-thread { fill: none; stroke: var(--logo-thread); stroke-width: 2.9; stroke-linecap: round; }
+.logo-head { fill: var(--logo-steel); }
+.logo-stripe { fill: var(--logo-stripe); }
+.logo-outline { fill: none; stroke: var(--logo-line); stroke-width: 3.6; stroke-linejoin: round; }
+.logo-eye { fill: #fff; stroke: var(--logo-ink); stroke-width: 2.7; }
+.logo-pupil { fill: var(--logo-ink); }
+.logo-word { font-size: 1.15rem; letter-spacing: -0.01em; line-height: 1; }
+.logo-word span { font-weight: 400; }
+.logo-word b { font-weight: 800; }
+.logo .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

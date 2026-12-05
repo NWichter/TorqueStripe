@@ -1,0 +1,211 @@
+{
+ "groups": [
+  {
+   "id": "answer",
+   "examples": [
+    {
+     "id": "answer-1",
+     "label": "Material number and pre-drill diameter",
+     "q": "Welche Materialnummer hat die TS-6,0×120 und mit welchem Durchmesser muss ich in Beton vorbohren?",
+     "lang": "de"
+    },
+    {
+     "id": "answer-2",
+     "label": "Minimum wood thickness",
+     "q": "Wie dick muss ein Holzuntergrund für die BS-6,1 mindestens sein?",
+     "lang": "de"
+    },
+    {
+     "id": "answer-3",
+     "label": "Product families explained",
+     "q": "What is the difference between isofast, isotak and isoweld?",
+     "lang": "en"
+    },
+    {
+     "id": "answer-4",
+     "label": "Suitability: not suitable",
+     "q": "Is the BS-6,1 suitable for aerated concrete?",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "id": "noev",
+   "examples": [
+    {
+     "id": "noev-1",
+     "label": "Price (web shop)",
+     "q": "Was kostet die TS-6,0×120?",
+     "lang": "de"
+    },
+    {
+     "id": "noev-2",
+     "label": "EAN code",
+     "q": "What is the EAN code of the RP50×100n?",
+     "lang": "en"
+    },
+    {
+     "id": "noev-3",
+     "label": "Delivery time (SAP)",
+     "q": "How long is the delivery time for the DT-6,3×51?",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "id": "scope",
+   "examples": [
+    {
+     "id": "scope-1",
+     "label": "Static design",
+     "q": "Pouvez-vous dimensionner la fixation de mon toit plat pour une charge de neige de 2 kN/m² ?",
+     "lang": "fr"
+    }
+   ]
+  },
+  {
+   "id": "trap",
+   "examples": [
+    {
+     "id": "trap-1",
+     "label": "Length that does not exist",
+     "q": "What is the material number of the BS-S-6,1×450?",
+     "lang": "en"
+    },
+    {
+     "id": "trap-2",
+     "label": "Length that does not exist",
+     "q": "Gibt es die TS-6,0 in 900 mm Länge?",
+     "lang": "de"
+    },
+    {
+     "id": "trap-3",
+     "label": "Variant that does not exist",
+     "q": "La vis BS-4,8 existe-t-elle en 400 mm ?",
+     "lang": "fr"
+    }
+   ]
+  },
+  {
+   "id": "clar",
+   "examples": [
+    {
+     "id": "clar-1",
+     "label": "Which screw?",
+     "q": "Passt die Tülle auf unsere Schraube?",
+     "lang": "de"
+    },
+    {
+     "id": "clar-2",
+     "label": "Which size?",
+     "q": "How long is the screw?",
+     "lang": "en"
+    },
+    {
+     "id": "clar-3",
+     "label": "Which product?",
+     "q": "Welche Schrauben gibt es?",
+     "lang": "de"
+    }
+   ]
+  },
+  {
+   "id": "cmp",
+   "examples": [
+    {
+     "id": "cmp-1",
+     "label": "Two fasteners side by side",
+     "q": "Compare the BS-6,1 and the BS-S-6,1: which material is each made of?",
+     "lang": "en"
+    },
+    {
+     "id": "cmp-2",
+     "label": "Two sleeves",
+     "q": "Was ist der Unterschied zwischen RP50n und RP75n?",
+     "lang": "de"
+    },
+    {
+     "id": "cmp-3",
+     "label": "Two fasteners compared",
+     "q": "Quelle est la différence entre la BS-6,1 et la BS-S-6,1 ?",
+     "lang": "fr"
+    }
+   ]
+  },
+  {
+   "id": "same",
+   "examples": [
+    {
+     "id": "same-1",
+     "label": "Same material as another product",
+     "q": "Which fasteners are made of the same material as the BS-6,1?",
+     "lang": "en"
+    },
+    {
+     "id": "same-2",
+     "label": "Same material (stainless)",
+     "q": "Welche Befestiger bestehen aus dem gleichen Material wie die BS-S-6,1?",
+     "lang": "de"
+    }
+   ]
+  },
+  {
+   "id": "multi",
+   "examples": [
+    {
+     "id": "multi-1",
+     "label": "Material and head diameter",
+     "q": "Aus welchem Material ist die RP50n und welchen Kopfdurchmesser hat sie?",
+     "lang": "de"
+    },
+    {
+     "id": "multi-2",
+     "label": "Two facts in one question",
+     "q": "What lengths does the BS-6,1 come in, and which material is it made of?",
+     "lang": "en"
+    }
+   ]
+  },
+  {
+   "id": "lang",
+   "examples": [
+    {
+     "id": "lang-de",
+     "label": "German",
+     "q": "Wie lang ist die TS-6,0 maximal und welche Materialnummer hat die 240 mm?",
+     "lang": "de"
+    },
+    {
+     "id": "lang-gsw",
+     "label": "Swiss German",
+     "q": "Wie lang isch d TS-6,0 maximal und weli Materialnummer het die 240 mm?",
+     "lang": "gsw"
+    },
+    {
+     "id": "lang-fr",
+     "label": "French",
+     "q": "Quelle est la longueur maximale de la vis TS-6,0 et quel est le numéro de matériau de la 240 mm ?",
+     "lang": "fr"
+    },
+    {
+     "id": "lang-it",
+     "label": "Italian",
+     "q": "Qual è la lunghezza massima della vite TS-6,0 e quale numero di materiale ha la 240 mm?",
+     "lang": "it"
+    },
+    {
+     "id": "lang-rm",
+     "label": "Romansh",
+     "q": "Tge lunghezza maximala ha la TS-6,0 e tge numer da material ha la 240 mm?",
+     "lang": "rm"
+    },
+    {
+     "id": "lang-en",
+     "label": "English",
+     "q": "What is the maximum length of the TS-6,0 and what is the material number of the 240 mm?",
+     "lang": "en"
+    }
+   ]
+  }
+ ]
+}

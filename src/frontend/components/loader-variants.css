@@ -1,0 +1,41 @@
+.ld { flex: none; display: block; overflow: visible; }
+.ld .tx { fill: #b6c0c8; }
+.ld .pg { stroke: var(--line); stroke-width: 1.2; }
+.ld .pg1 { fill: var(--card); }
+.ld .pg2 { fill: var(--code-bg); }
+.ld .pg3 { fill: var(--line); }
+.ld .hl { fill: none; stroke: var(--hl); stroke-width: 5.5; stroke-linecap: round; }
+.ld .badge { transform-box: fill-box; transform-origin: center; transform: scale(0); }
+.ld .badge circle { fill: var(--ok); stroke: var(--card); stroke-width: 1.6; }
+.ld .badge path { fill: none; stroke: var(--card); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ld.is-done .badge { transform: scale(1); transition: transform 0.25s cubic-bezier(0.3, 1.6, 0.5, 1) 0.05s; }
+.ld.is-done .badge path { stroke-dashoffset: 0; transition: stroke-dashoffset 0.22s ease 0.2s; }
+
+.ld-scan .hl { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.ld-scan.p3 .hl, .ld-scan.p4 .hl { stroke-dashoffset: 0; transition: stroke-dashoffset 0.5s ease 0.15s; }
+.ld-scan .mag { transition: transform 0.7s cubic-bezier(0.3, 1.25, 0.5, 1); }
+.ld-scan .lens { fill: rgba(255, 255, 255, 0.45); stroke: var(--accent); stroke-width: 2.6; }
+.ld-scan .handle { stroke: var(--accent); stroke-width: 3.4; stroke-linecap: round; }
+.ld-scan.is-done .mag { opacity: 0; transition: opacity 0.2s; }
+
+.ld-thread .track { fill: none; stroke: var(--line); stroke-width: 2.4; stroke-linecap: round; }
+.ld-thread .prog { fill: none; stroke: var(--accent); stroke-width: 2.4; stroke-linecap: round; transition: stroke-dashoffset 0.7s cubic-bezier(0.4, 0, 0.2, 1); }
+.ld-thread .hl { stroke-width: 6; opacity: 0.9; transition: stroke-dashoffset 0.9s cubic-bezier(0.4, 0, 0.2, 1) 0.1s; }
+.ld-thread .disc { fill: var(--card, var(--card)); stroke: var(--line); stroke-width: 2; transition: fill 0.3s, stroke 0.3s; }
+.ld-thread .gl { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: stroke 0.3s; }
+.ld-thread .nd.now .disc { stroke: var(--accent); fill: var(--accent-soft); }
+.ld-thread .nd.now .gl { stroke: var(--accent); }
+.ld-thread .nd.ok .disc { fill: var(--accent); stroke: var(--accent); }
+.ld-thread .nd.ok .gl { stroke: var(--card); }
+.ld-thread.is-done .nd:last-child .disc { fill: var(--ok); stroke: var(--ok); }
+.ld-thread .halo { fill: none; stroke: var(--accent); stroke-width: 1.5; opacity: 0; transform-box: fill-box; transform-origin: center; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .ld-scan:not(.is-done) .mag-sweep { animation: scan-sweep 2s ease-in-out infinite; }
+  .ld-thread .halo { animation: halo 1.8s ease-out infinite; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ld *, .ld .badge, .ld .badge path { transition: none !important; animation: none !important; }
+}
+@keyframes scan-sweep { 0%, 100% { transform: translateX(-4px); } 50% { transform: translateX(12px); } }
+@keyframes halo { 0% { transform: scale(0.9); opacity: 0.55; } 100% { transform: scale(1.6); opacity: 0; } }

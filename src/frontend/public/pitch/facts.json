@@ -1,0 +1,409 @@
+{
+ "product": {
+  "name": "TorqueStripe",
+  "note": "working name, one config value (CONFIG in pitch.js reads it from here)"
+ },
+ "facts": [
+  {
+   "key": "n_files",
+   "value": "819",
+   "say": "eight hundred and nineteen",
+   "source": "official SFS download, 819 files; index statistics 819 of 819 searchable (04.12.2026)",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "tests_n",
+   "value": "388",
+   "say": "three hundred and eighty-eight",
+   "source": "backend test suite, collected 05.12.2026, frozen build",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "model_default",
+   "value": "70B",
+   "say": "seventy B",
+   "source": "LLM_NAME apertus-v1-5-70b (Apertus v1.5, only language model at runtime)",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "dev_n",
+   "value": "71",
+   "say": "seventy-one",
+   "source": "development set, 71 questions (10 SFS training, 10 extra training, QA probes, regression and format probes)",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "dev_correct",
+   "value": "61",
+   "say": "sixty-one",
+   "source": "eval run 05.12.2026, 2 runs, mean, dev set (71): right outcome 61, confidently wrong 0",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "dev_wrong",
+   "value": "0",
+   "say": "none",
+   "source": "eval run 05.12.2026, 2 runs, mean, dev set (71): confidently wrong 0",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "probe_n",
+   "value": "26",
+   "say": "twenty-six",
+   "source": "own probe set, 26 questions written by the team, same 819 documents",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "probe_low",
+   "value": "25",
+   "say": "twenty-five",
+   "source": "eval run 05.12.2026, 2 runs, mean, 26 probes: 25 or 26 right in each run (mean 25.5)",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "probe_high",
+   "value": "26",
+   "say": "twenty-six",
+   "source": "eval run 05.12.2026, 2 runs, mean, 26 probes: 25 or 26 right in each run (mean 25.5)",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "aiv_probe_outcome",
+   "value": "25",
+   "say": "twenty-five",
+   "source": "eval run 05.12.2026, 2 runs, mean, 26 probes: 25 or 26 right in each run (mean 25.5); frozen build, single run: 26 of 26 (own development questions)",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "aiv_probe_early",
+   "value": "23",
+   "say": "twenty-three",
+   "source": "first run on the 26 probes, 04.12.2026",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "base_probe_outcome",
+   "value": "13",
+   "say": "thirteen",
+   "source": "standard RAG tool (AnythingLLM 1.20, same Apertus 70B, same documents), single early run 04.12.2026 12:47, not re-run",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "base_probe_correct",
+   "value": "11",
+   "say": "eleven",
+   "source": "same early run: 11 fully correct, 2 incomplete, 9 refused, 3 wrong",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "aiv_probe_correct",
+   "value": "17",
+   "say": "seventeen",
+   "source": "TorqueStripe first run 04.12.2026: 17 fully correct, 6 incomplete, 2 refused, 1 wrong",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "shadow_n",
+   "value": "40",
+   "say": "forty",
+   "source": "second question set of 40, scored only in aggregate",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "shadow_wrong",
+   "value": "8",
+   "say": "eight",
+   "source": "regression gate 05.12.2026, baseline, 2 runs, mean, shadow set (40): confidently wrong 8 (with the six new checks 7 to 8); single runs of the night ranged from 7 to 10",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "shadow_wrong_min",
+   "value": "7",
+   "say": "seven",
+   "source": "lowest value over all runs of the night, shadow set (40), automatic scoring",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "shadow_wrong_max",
+   "value": "10",
+   "say": "ten",
+   "source": "highest value over all runs of the night, shadow set (40), automatic scoring",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "shadow_correct",
+   "value": "22",
+   "say": "twenty-two",
+   "source": "regression gate 05.12.2026, baseline, 2 runs, mean, shadow set (40): right outcome 22",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "synth1_n",
+   "value": "62",
+   "say": "sixty-two",
+   "source": "synthetic set 1, 62 questions, scored only in aggregate",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "synth1_correct",
+   "value": "47 to 49",
+   "say": "forty-seven to forty-nine",
+   "source": "eval run 05.12.2026, 2 runs, mean, synthetic set 1 (62): 47 to 49 right, with and without the clarification rule",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "synth1_wrong",
+   "value": "1.5 to 2",
+   "say": "one and a half to two",
+   "source": "eval run 05.12.2026, 2 runs, mean, synthetic set 1 (62): 1.5 to 2 confidently wrong",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "format_probe",
+   "value": "21",
+   "say": "twenty-one",
+   "source": "format probe: 21 of 21 answers cite the right file format (3 per format), 2 runs",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "fail_total",
+   "value": "30",
+   "say": "thirty",
+   "source": "30 questions flagged confidently wrong in at least 2 of 4 runs (dev set and two synthetic sets, scored by two reviewers or automatically), runs of 05.12.2026",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "fail_tables",
+   "value": "7",
+   "say": "seven",
+   "source": "7 of the 30: combination table or condition table read wrongly",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "fail_clarify",
+   "value": "6",
+   "say": "six",
+   "source": "6 of the 30: a clarifying question was needed (device, version or system open), the answer was given anyway",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "fail_ban",
+   "value": "5",
+   "say": "five",
+   "source": "5 of the 30: a ban or an exception was dropped or reversed",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "fail_combo",
+   "value": "4",
+   "say": "four",
+   "source": "4 of the 30: a substitute or combination approved without a document naming both parts",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "judge_v2_before",
+   "value": "13.5",
+   "say": "thirteen and a half",
+   "source": "regression gate 05.12.2026 (five further rules live since 08:00), synthetic set 2 (60), confidently wrong per both reviewers, baseline, mean of 2 runs; within the spread",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "judge_v2_after",
+   "value": "10.5",
+   "say": "ten and a half",
+   "source": "same gate, all five further rules, mean of 2 runs; within the spread",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "judge_v3_before",
+   "value": "4.5",
+   "say": "four and a half",
+   "source": "same gate, synthetic set 3 (40), both reviewers, baseline, mean of 2 runs",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "judge_v3_after",
+   "value": "4.5",
+   "say": "four and a half",
+   "source": "same gate, synthetic set 3, all five further rules: unchanged at 4.5",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "calls_per_question",
+   "value": "1.57",
+   "say": "one point five seven",
+   "source": "370 question runs of the final configuration (5 sets, 2 runs each), Apertus calls counted at the client; median 1, p95 3",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "tokens_in",
+   "value": "4451",
+   "say": "about four thousand four hundred and fifty",
+   "source": "same 370 runs, mean input tokens per question",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "tokens_out",
+   "value": "190",
+   "say": "one hundred and ninety",
+   "source": "same 370 runs, mean output tokens per question",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "latency_median_s",
+   "value": "3 to 6",
+   "say": "three to six",
+   "source": "answer time on our sets, median 3 to 6 s (shared event gateway, load varied), 04. and 05.12.2026",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "latency_p95_s",
+   "value": "10 to 17",
+   "say": "ten to seventeen",
+   "source": "answer time on our sets, p95 10 to 17 s (shared event gateway, load varied), 04. and 05.12.2026",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "cost_per_question_chf",
+   "value": "0.004",
+   "say": "about four tenths of a centime",
+   "source": "assumption: calculated from the measured tokens and third-party list prices for hosted Apertus 70B (CHF 0.70 in, 2.50 out per million tokens); not measured by us, not total cost of operation",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "ingest_s",
+   "value": "347 to 422",
+   "say": "three hundred forty-seven to four hundred twenty-two",
+   "source": "index build of 819 files, 347 s (live) to 422 s (local), warm vision cache, 04.12.2026",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "gpu_fp8",
+   "value": "1 x 96 GB",
+   "say": "one 96 GB GPU",
+   "source": "calculated, not tested: Apertus 70B in FP8 needs 70 GB for weights; fits one 96 GB GPU or two 80 GB GPUs",
+   "date": "2026-12-05"
+  },
+  {
+   "key": "sfs_people",
+   "value": "30",
+   "say": "thirty",
+   "source": "SFS estimate (a group of 30+ people together), from the challenge talks; not our measurement",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "sfs_days_today",
+   "value": "8",
+   "say": "eight",
+   "source": "SFS estimate: about 8 working days a month for the group together; not our measurement",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "sfs_days_tool",
+   "value": "2",
+   "say": "two",
+   "source": "SFS estimate: about 2 days a month with a tool like this; not our measurement",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "practice_n",
+   "value": "10",
+   "say": "ten",
+   "source": "SFS training questions, used during development (split train, n=10), 04.12.2026",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "practice_outcome",
+   "value": "10",
+   "say": "ten out of ten",
+   "source": "same run: right outcome 10/10; source and page 4/4 on the 4 answerable; 6 complete, 4 incomplete, 0 wrong (strict scoring)",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "variants_documented",
+   "value": "17",
+   "say": "seventeen",
+   "source": "live answer, 04.12.2026: Product Sheet BS-6,1, p. 2",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "len_min",
+   "value": "35",
+   "say": "thirty-five",
+   "source": "same live answer: shortest documented BS-6,1 length in mm",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "len_max",
+   "value": "300",
+   "say": "three hundred",
+   "source": "same live answer: longest documented BS-6,1 length in mm",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "pilot_before",
+   "value": "1",
+   "say": "one",
+   "source": "team memory pilot, 2 projects, 2 simulated weeks, 8 check questions; simulated people, small sample",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "pilot_after",
+   "value": "3",
+   "say": "three",
+   "source": "team memory pilot, 2 projects, 2 simulated weeks, 8 check questions; simulated people, small sample",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "pilot_n",
+   "value": "8",
+   "say": "eight",
+   "source": "team memory pilot, 8 check questions; simulated people, small sample",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "pilot_leak",
+   "value": "0",
+   "say": "none",
+   "source": "team memory pilot: 0 of 2 deliberately wrong feedbacks reached an answer",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "pilot_wrong",
+   "value": "2",
+   "say": "two",
+   "source": "team memory pilot: 2 deliberately wrong feedbacks",
+   "date": "2026-12-04"
+  },
+  {
+   "key": "morning_log_n",
+   "value": "30",
+   "say": "thirty",
+   "source": "30 real questions taken from the question log on the morning of 05.12.2026; four failure types found, checks shipped",
+   "date": "2026-12-05"
+  }
+ ],
+ "deck_updated": "2026-12-05T12:20:00+01:00",
+ "team": [
+  {
+   "name": "Niklas Wichter",
+   "img": "/pitch/team/niklas.jpg"
+  },
+  {
+   "name": "Alexandra Belski",
+   "img": "/pitch/team/alexandra.jpg"
+  },
+  {
+   "name": "Cheng Li",
+   "img": "/pitch/team/cheng.jpg"
+  },
+  {
+   "name": "Paul-Bogdan Moldovan",
+   "img": "/pitch/team/paul.jpg"
+  },
+  {
+   "name": "Ștefania-Maria Strava",
+   "img": "/pitch/team/stefania.jpg"
+  }
+ ]
+}

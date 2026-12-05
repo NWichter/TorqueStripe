@@ -1,0 +1,20 @@
+{
+ "questions": [
+  {
+   "id": "q1",
+   "q": "What is the material number of the TS-6,0×120 and which pre-drill diameter do I need in concrete?"
+  },
+  {
+   "id": "q2",
+   "q": "Gibt es die BS-6,1 auch in 500 mm Länge?"
+  },
+  {
+   "id": "q3",
+   "q": "Which fastener should I use for my roof?"
+  },
+  {
+   "id": "q4",
+   "q": "Can we reduce the number of fasteners in the edge zone?"
+  }
+ ]
+}
